@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Compromised // :GrOuP:</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff00;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* خلفية مصفوفة البيانات المتحركة (Matrix Rain) */
+        #matrix-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        /* تأثير خطوط الشاشة */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), linear-gradient(90deg, rgba(0, 255, 0, 0.03), rgba(0, 255, 0, 0.01));
+            z-index: 10;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 950px;
+            border: 2px solid #00ff00;
+            background: rgba(0, 15, 0, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 40px;
+            box-shadow: 0 0 35px rgba(0, 255, 0, 0.4), inset 0 0 25px rgba(0, 255, 0, 0.3);
+            text-align: center;
+            z-index: 5;
+            animation: containerPulse 3s ease-in-out infinite alternate;
+        }
+
+        .img-box img {
+            width: 350px;
+            height: auto;
+            border: 2px solid #00ff00;
+            filter: grayscale(100%) sepia(100%) hue-rotate(90deg) contrast(180%);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+            margin-bottom: 25px;
+            animation: imgGlitch 2s ease-in-out infinite alternate;
+        }
+
+        .quote {
+            font-size: 2.2em;
+            color: #00ff66;
+            text-shadow: 0 0 15px #00ff00;
+            margin-bottom: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            line-height: 1.4;
+            animation: textGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        .info-box {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 6px solid #00ff00;
+            padding: 20px;
+            font-size: 1.4em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            animation: borderFlash 4s infinite;
+        }
+
+        .info-box span {
+            display: block;
+            color: #88ff88;
+        }
+
+        .info-box b {
+            color: #00ff00;
+        }
+
+        .footer {
+            font-size: 1.6em;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+            letter-spacing: 3px;
+        }
+
+        .discord-link {
+            color: #00ff66;
+            text-decoration: none;
+            text-shadow: 0 0 15px #00ff00;
+            border-bottom: 2px dashed #00ff00;
+            transition: 0.3s;
+        }
+
+        .discord-link:hover {
+            color: #ffffff;
+            text-shadow: 0 0 25px #00ff00;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            height: 1.3em;
+            background-color: #00ff00;
+            animation: blink 0.8s infinite;
+            vertical-align: bottom;
+        }
+
+        /* الأنيميشنات */
+        @keyframes containerPulse {
+            0% { box-shadow: 0 0 25px rgba(0, 255, 0, 0.3), inset 0 0 15px rgba(0, 255, 0, 0.2); border-color: #009900; }
+            100% { box-shadow: 0 0 50px rgba(0, 255, 0, 0.7), inset 0 0 30px rgba(0, 255, 0, 0.4); border-color: #00ff00; }
+        }
+
+        @keyframes imgGlitch {
+            0% { transform: scale(1); filter: grayscale(100%) sepia(100%) hue-rotate(90deg) contrast(180%); }
+            50% { transform: scale(1.02); filter: grayscale(80%) sepia(100%) hue-rotate(100deg) contrast(200%) drop-shadow(0 0 15px #00ff00); }
+            100% { transform: scale(1); filter: grayscale(100%) sepia(100%) hue-rotate(90deg) contrast(180%); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 10px #00ff00; }
+            100% { text-shadow: 0 0 25px #00ff00, 0 0 40px #00ff66; }
+        }
+
+        @keyframes borderFlash {
+            0%, 100% { border-left-color: #00ff00; }
+            50% { border-left-color: #005500; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية هكر مطر الأكواد المتحركة -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <audio autoplay loop style="display: none;">
+        <source src="aa.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="img-box">
+            <img src="https://gifdb.com/images/high/puppet-with-fire-exdjlk4bbjsk381m.gif" alt="Hacker">
+        </div>
+
+        <div class="quote">
+            اما توردها مواريد الابطال<br>ولا استرح وخل المراجل لاهلها
+        </div>
+
+        <div class="info-box">
+            <span><b>IP:</b> <span id="ip">Bypassing...</span></span>
+            <span><b>LOCATION:</b> <span id="loc">Tracing...</span></span>
+            <span><b>ISP:</b> <span id="org">Resolving...</span></span>
+        </div>
+
+        <div class="footer">
+            GG Hacked By GrOuP 56 - <a href="hhttps://discord.gg/drdfJwx9U6" id="dynamic-discord" class="discord-link" target="_blank">discord.gg/drdfJwx9U6</a> <span class="cursor"></span>
+        </div>
+    </div>
+
+    <script>
+        // تأثير مطر البيانات في الخلفية
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const letters = "01ABCDEF_DARK_SYSTEM_ROOT_HACK";
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        const drops = [];
+        for (let x = 0; x < columns; x++) drops[x] = 1;
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        // روابط ديسكورد تتغير بشكل متكرر
+        const discordLinks = [
+            "https://discord.gg/drdfJwx9U6"
+        ];
+
+        setInterval(() => {
+            const randomIndex = Math.floor(Math.random() * discordLinks.length);
+            const linkElement = document.getElementById('dynamic-discord');
+            linkElement.href = discordLinks[randomIndex];
+            linkElement.textContent = discordLinks[randomIndex].replace('https://', '');
+        }, 2000);
+
+        // جلب بيانات الـ IP
+        fetch('https://ipinfo.io/json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').textContent = data.ip || 'UNKNOWN';
+                document.getElementById('loc').textContent = (data.city || '') + ', ' + (data.country || '');
+                document.getElementById('org').textContent = data.org || 'SECURE';
+            })
+            .catch(() => {
+                document.getElementById('ip').textContent = 'RESTRICTED';
+            });
+    </script>
+</body>
+</html>
